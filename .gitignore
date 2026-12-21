@@ -1,0 +1,83 @@
+# -----------------------------------------------------------------------------
+# TRENDORA .gitignore
+# Keep original raw datasets and generated artifacts out of version control.
+# -----------------------------------------------------------------------------
+
+# Raw and processed datasets (preserve directory structure via .gitkeep)
+datasets/raw/**/*
+!datasets/raw/**/
+!datasets/raw/**/.gitkeep
+datasets/processed/**/*
+!datasets/processed/**/
+!datasets/processed/.gitkeep
+
+# Large / generated data files anywhere in the repo
+*.parquet
+*.jsonl
+*.jsonl.gz
+*.csv
+*.gz
+*.zip
+
+# Local databases & SQL Server data/log/backup files
+*.db
+*.sqlite
+*.sqlite3
+*.mdf
+*.ldf
+*.ndf
+*.trn
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Environment variables, credentials & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.token
+secrets.*
+credentials.*
+*api_key*
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Testing & linting caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Power BI temporary/auto-recovery files
+*.pbix.tmp
+*.bak
+~$*
+
+# Temporary processing directory on D:
+.tmp/
+
+# Generated local logs
+*.log
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
