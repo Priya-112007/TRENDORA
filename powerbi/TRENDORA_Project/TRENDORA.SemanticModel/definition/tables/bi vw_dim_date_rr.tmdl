@@ -1,0 +1,105 @@
+table 'bi vw_dim_date_rr'
+	lineageTag: 2b4b4ca2-a491-45ab-bc88-ac7610dbd2c6
+	dataCategory: Time
+
+	column full_date
+		dataType: dateTime
+		isKey
+		formatString: Long Date
+		lineageTag: b4a97f7d-2ec3-45e7-9c6f-a324e53aa536
+		summarizeBy: none
+		sourceColumn: full_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 8e47b12c-a3d0-445c-8a5a-e86a2ce1fe47
+		summarizeBy: sum
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column year_month
+		dataType: string
+		lineageTag: 403cd660-12b3-4d35-a5a3-0df64e1a6b6d
+		summarizeBy: none
+		sourceColumn: year_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column year_num
+		dataType: int64
+		formatString: 0
+		lineageTag: 21b604d4-616a-45c4-9e45-a623dee5c3d9
+		summarizeBy: sum
+		sourceColumn: year_num
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_num
+		dataType: int64
+		formatString: 0
+		lineageTag: 70bc598d-199d-4e9f-9060-f043607a83d0
+		summarizeBy: sum
+		sourceColumn: month_num
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_name
+		dataType: string
+		lineageTag: 21c8fa5a-2e60-4704-ab57-2063bb50fd03
+		summarizeBy: none
+		sourceColumn: month_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_of_month
+		dataType: int64
+		formatString: 0
+		lineageTag: 75d7ec28-34ac-4f95-bfe2-1d4b2246dbdc
+		summarizeBy: sum
+		sourceColumn: day_of_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_of_week_iso
+		dataType: int64
+		formatString: 0
+		lineageTag: 3e215b4b-95a2-4471-94d4-4e952baa8b19
+		summarizeBy: sum
+		sourceColumn: day_of_week_iso
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_name
+		dataType: string
+		lineageTag: 23568ef3-d3b7-4329-a20e-19d11b271b8d
+		summarizeBy: none
+		sourceColumn: day_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_weekend
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: fda19542-7f39-446e-986f-a39faaf59c23
+		summarizeBy: none
+		sourceColumn: is_weekend
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'bi vw_dim_date_rr' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost", "TRENDORA_DW"),
+				    bi_vw_dim_date_rr = Source{[Schema="bi",Item="vw_dim_date_rr"]}[Data]
+				in
+				    bi_vw_dim_date_rr
+
+	annotation PBI_ResultType = Table
+

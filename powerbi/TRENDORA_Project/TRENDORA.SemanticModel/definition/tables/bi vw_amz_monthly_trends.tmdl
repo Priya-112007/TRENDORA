@@ -1,0 +1,118 @@
+table 'bi vw_amz_monthly_trends'
+	lineageTag: 53353f28-3b08-41ba-bdc3-413dc9617e41
+
+	column review_month_start
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: f517347d-270c-4f0e-968a-2dfc8216577e
+		summarizeBy: none
+		sourceColumn: review_month_start
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column review_month
+		dataType: string
+		lineageTag: e1f6894f-0f61-4a08-ab5c-909722ea8ee1
+		summarizeBy: none
+		sourceColumn: review_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column review_year
+		dataType: int64
+		formatString: 0
+		lineageTag: e0c8857e-27f3-4b88-abba-36ff64919c01
+		summarizeBy: sum
+		sourceColumn: review_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column review_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 97388b5a-8ed0-4536-8d8e-7163e66238ca
+		summarizeBy: sum
+		sourceColumn: review_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column distinct_product_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 3efc20ba-bae4-4953-b2fe-8e00a6db2a76
+		summarizeBy: sum
+		sourceColumn: distinct_product_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column average_rating
+		dataType: double
+		lineageTag: 4f345291-1a5a-42b3-a948-c42e2bdf0cb6
+		summarizeBy: sum
+		sourceColumn: average_rating
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column verified_purchase_count
+		dataType: int64
+		formatString: 0
+		lineageTag: ce83183e-2ca9-4669-a9f2-276b8f66c008
+		summarizeBy: sum
+		sourceColumn: verified_purchase_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column helpful_vote_total
+		dataType: int64
+		formatString: 0
+		lineageTag: fe08551a-bdef-4930-8ddf-4beab19aea71
+		summarizeBy: sum
+		sourceColumn: helpful_vote_total
+
+		annotation SummarizationSetBy = Automatic
+
+	column empty_text_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 0bcb0fdd-3320-4261-b70d-8e78ce020158
+		summarizeBy: sum
+		sourceColumn: empty_text_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_partial_month
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: c1168075-3494-43c1-8a68-ee910212941a
+		summarizeBy: none
+		sourceColumn: is_partial_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_partial_year
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: c1f4919b-8c33-4bed-87e1-4d74072408e6
+		summarizeBy: none
+		sourceColumn: is_partial_year
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'bi vw_amz_monthly_trends' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost", "TRENDORA_DW"),
+				    bi_vw_amz_monthly_trends = Source{[Schema="bi",Item="vw_amz_monthly_trends"]}[Data]
+				in
+				    bi_vw_amz_monthly_trends
+
+	annotation PBI_ResultType = Table
+

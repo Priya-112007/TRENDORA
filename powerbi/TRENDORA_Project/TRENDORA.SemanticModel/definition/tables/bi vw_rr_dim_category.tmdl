@@ -1,0 +1,129 @@
+table 'bi vw_rr_dim_category'
+	lineageTag: e22c203e-c078-440f-80df-d8412455ee21
+
+	column categoryid
+		dataType: int64
+		formatString: 0
+		lineageTag: 562716a5-b545-47ad-9fe4-67c0b7ad1355
+		summarizeBy: none
+		sourceColumn: categoryid
+
+		annotation SummarizationSetBy = Automatic
+
+	column parentid
+		dataType: int64
+		formatString: 0
+		lineageTag: ddcad2f1-5c18-472e-9df0-fce6de77e006
+		summarizeBy: none
+		sourceColumn: parentid
+
+		annotation SummarizationSetBy = Automatic
+
+	column root_categoryid
+		dataType: int64
+		formatString: 0
+		lineageTag: 1aea12d7-6545-4543-9ce3-1563314dc996
+		summarizeBy: none
+		sourceColumn: root_categoryid
+
+		annotation SummarizationSetBy = Automatic
+
+	column depth
+		dataType: int64
+		formatString: 0
+		lineageTag: af086d38-9615-461c-b844-c872f836cb89
+		summarizeBy: none
+		sourceColumn: depth
+
+		annotation SummarizationSetBy = Automatic
+
+	column level_0
+		dataType: int64
+		formatString: 0
+		lineageTag: 887bd76a-7191-4f73-af03-7aa4d6bf5f7e
+		summarizeBy: none
+		sourceColumn: level_0
+
+		annotation SummarizationSetBy = Automatic
+
+	column level_1
+		dataType: int64
+		formatString: 0
+		lineageTag: aca0700b-916e-41e1-911d-ee2270014667
+		summarizeBy: none
+		sourceColumn: level_1
+
+		annotation SummarizationSetBy = Automatic
+
+	column level_2
+		dataType: int64
+		formatString: 0
+		lineageTag: 4af4cd19-6ce2-424b-903f-43f30300b27c
+		summarizeBy: none
+		sourceColumn: level_2
+
+		annotation SummarizationSetBy = Automatic
+
+	column level_3
+		dataType: int64
+		formatString: 0
+		lineageTag: f93b2fec-e31d-4fca-90f2-24bf7f73e1b2
+		summarizeBy: none
+		sourceColumn: level_3
+
+		annotation SummarizationSetBy = Automatic
+
+	column level_4
+		dataType: int64
+		formatString: 0
+		lineageTag: 91e97a61-3fcd-4f5c-82f2-34c8453658f6
+		summarizeBy: none
+		sourceColumn: level_4
+
+		annotation SummarizationSetBy = Automatic
+
+	column level_5
+		dataType: int64
+		formatString: 0
+		lineageTag: 41a694be-0ce3-4aff-93b2-68d28ad4ccc6
+		summarizeBy: none
+		sourceColumn: level_5
+
+		annotation SummarizationSetBy = Automatic
+
+	column path_str
+		dataType: string
+		lineageTag: 456e873a-3b26-41ff-9847-496afded0c17
+		summarizeBy: none
+		sourceColumn: path_str
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_unknown
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 45d3bb8f-c68e-4f88-83a0-4c008530f78c
+		summarizeBy: none
+		sourceColumn: is_unknown
+
+		annotation SummarizationSetBy = Automatic
+
+	column category_label
+		dataType: string
+		lineageTag: aa9997ee-84d1-4674-acdb-3d92053316a9
+		summarizeBy: none
+		sourceColumn: category_label
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'bi vw_rr_dim_category' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost", "TRENDORA_DW"),
+				    bi_vw_rr_dim_category = Source{[Schema="bi",Item="vw_rr_dim_category"]}[Data]
+				in
+				    bi_vw_rr_dim_category
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,362 @@
+table _Measures
+	lineageTag: c7565496-e004-44fe-87f2-76d677cb16a2
+
+	/// Single-keyword, single-month Google Trends index (0-100, independently normalized per keyword; never compare raw magnitudes across keywords). Returns BLANK on totals or multi-keyword selections. Displays unmodified source value for partial 2026-12.
+	measure 'GT Search Interest' =
+			IF (
+			    HASONEVALUE ( 'bi vw_gt_keywords'[keyword_slug] )
+			        && HASONEVALUE ( 'bi vw_dim_date_gt'[year_month] ),
+			    SELECTEDVALUE ( 'bi vw_gt_monthly'[interest_index] ),
+			    BLANK ()
+			)
+		formatString: 0
+		displayFolder: 01 Google Trends
+		lineageTag: 36928ece-97de-5bbb-a985-ba61932265ae
+
+	/// KPI card: latest complete-month Google Trends index (currently Nov 2026). Ignores month/date slicers via REMOVEFILTERS while preserving the selected single keyword; never treats partial Dec 2026 as complete.
+	measure 'GT Latest Complete-Month Index' =
+			VAR HasOneKW = HASONEVALUE ( 'bi vw_gt_keywords'[keyword_slug] )
+			VAR LatestCompleteDate =
+			    CALCULATE (
+			        MAX ( 'bi vw_gt_monthly'[date] ),
+			        REMOVEFILTERS ( 'bi vw_dim_date_gt' ),
+			        'bi vw_gt_monthly'[is_partial_month] = FALSE ()
+			    )
+			RETURN
+			    IF (
+			        HasOneKW && NOT ISBLANK ( LatestCompleteDate ),
+			        CALCULATE (
+			            SELECTEDVALUE ( 'bi vw_gt_monthly'[interest_index] ),
+			            REMOVEFILTERS ( 'bi vw_dim_date_gt' ),
+			            'bi vw_gt_monthly'[date] = LatestCompleteDate,
+			            'bi vw_gt_monthly'[is_partial_month] = FALSE ()
+			        ),
+			        BLANK ()
+			    )
+		formatString: 0
+		displayFolder: 01 Google Trends
+		lineageTag: fdce3818-d569-5a1e-9054-5b6affc054aa
+
+	/// Single-keyword average Google Trends index across complete months only (excludes partial 2026-12). Returns BLANK for multi-keyword selections; never average raw indices across keywords.
+	measure 'GT Avg Index (Complete Months)' =
+			IF (
+			    HASONEVALUE ( 'bi vw_gt_keywords'[keyword_slug] ),
+			    CALCULATE (
+			        AVERAGE ( 'bi vw_gt_monthly'[interest_index] ),
+			        'bi vw_gt_monthly'[is_partial_month] = FALSE ()
+			    ),
+			    BLANK ()
+			)
+		formatString: 0.0
+		displayFolder: 01 Google Trends
+		lineageTag: 049ffec2-797f-5efa-a841-ad740b3a575c
+
+	/// Single-keyword, single-complete-month MoM % change (SQL stores percentage points; divided by 100 here for true Power BI percentage formatting). Returns BLANK on partial 2026-12, totals, or multi-keyword selections.
+	measure 'GT MoM Change %' =
+			IF (
+			    HASONEVALUE ( 'bi vw_gt_keywords'[keyword_slug] )
+			        && HASONEVALUE ( 'bi vw_dim_date_gt'[year_month] ),
+			    DIVIDE (
+			        CALCULATE (
+			            SELECTEDVALUE ( 'bi vw_gt_monthly'[mom_pct_change] ),
+			            'bi vw_gt_monthly'[is_partial_month] = FALSE ()
+			        ),
+			        100
+			    ),
+			    BLANK ()
+			)
+		formatString: +0.00%;-0.00%;0.00%
+		displayFolder: 01 Google Trends
+		lineageTag: cf2413b1-88f6-5e35-b2d6-0fd1af5a73c1
+
+	/// KPI card: latest complete-month MoM % change (currently Nov 2026; divided by 100 from SQL percentage points). Ignores month/date slicers via REMOVEFILTERS while preserving the selected single keyword.
+	measure 'GT Latest Complete-Month MoM %' =
+			VAR HasOneKW = HASONEVALUE ( 'bi vw_gt_keywords'[keyword_slug] )
+			VAR LatestCompleteDate =
+			    CALCULATE (
+			        MAX ( 'bi vw_gt_monthly'[date] ),
+			        REMOVEFILTERS ( 'bi vw_dim_date_gt' ),
+			        'bi vw_gt_monthly'[is_partial_month] = FALSE ()
+			    )
+			RETURN
+			    IF (
+			        HasOneKW && NOT ISBLANK ( LatestCompleteDate ),
+			        DIVIDE (
+			            CALCULATE (
+			                SELECTEDVALUE ( 'bi vw_gt_monthly'[mom_pct_change] ),
+			                REMOVEFILTERS ( 'bi vw_dim_date_gt' ),
+			                'bi vw_gt_monthly'[date] = LatestCompleteDate,
+			                'bi vw_gt_monthly'[is_partial_month] = FALSE ()
+			            ),
+			            100
+			        ),
+			        BLANK ()
+			    )
+		formatString: +0.00%;-0.00%;0.00%
+		displayFolder: 01 Google Trends
+		lineageTag: 4977e9df-09e1-54ae-a733-ede9691d4024
+
+	/// Single-keyword, single-complete-month YoY % change (SQL stores percentage points; divided by 100 here for true Power BI percentage formatting). Returns BLANK for the first 12 months, partial 2026-12, totals, or multi-keyword selections.
+	measure 'GT YoY Change %' =
+			IF (
+			    HASONEVALUE ( 'bi vw_gt_keywords'[keyword_slug] )
+			        && HASONEVALUE ( 'bi vw_dim_date_gt'[year_month] ),
+			    DIVIDE (
+			        CALCULATE (
+			            SELECTEDVALUE ( 'bi vw_gt_monthly'[yoy_pct_change] ),
+			            'bi vw_gt_monthly'[is_partial_month] = FALSE ()
+			        ),
+			        100
+			    ),
+			    BLANK ()
+			)
+		formatString: +0.00%;-0.00%;0.00%
+		displayFolder: 01 Google Trends
+		lineageTag: 974f6f5d-82ed-5a22-9543-516e4e09c095
+
+	/// KPI card: latest complete-month YoY % change (currently Nov 2026; divided by 100 from SQL percentage points). Ignores month/date slicers via REMOVEFILTERS while preserving the selected single keyword.
+	measure 'GT Latest Complete-Month YoY %' =
+			VAR HasOneKW = HASONEVALUE ( 'bi vw_gt_keywords'[keyword_slug] )
+			VAR LatestCompleteDate =
+			    CALCULATE (
+			        MAX ( 'bi vw_gt_monthly'[date] ),
+			        REMOVEFILTERS ( 'bi vw_dim_date_gt' ),
+			        'bi vw_gt_monthly'[is_partial_month] = FALSE ()
+			    )
+			RETURN
+			    IF (
+			        HasOneKW && NOT ISBLANK ( LatestCompleteDate ),
+			        DIVIDE (
+			            CALCULATE (
+			                SELECTEDVALUE ( 'bi vw_gt_monthly'[yoy_pct_change] ),
+			                REMOVEFILTERS ( 'bi vw_dim_date_gt' ),
+			                'bi vw_gt_monthly'[date] = LatestCompleteDate,
+			                'bi vw_gt_monthly'[is_partial_month] = FALSE ()
+			            ),
+			            100
+			        ),
+			        BLANK ()
+			    )
+		formatString: +0.00%;-0.00%;0.00%
+		displayFolder: 01 Google Trends
+		lineageTag: 62093f77-d9d2-5b27-aeb1-9ed7ef6758de
+
+	/// Sample standard deviation of interest_index over the exact trailing 6 complete month-starts for a single keyword and complete month. Returns BLANK if fewer than 6 complete observations exist or on partial 2026-12.
+	measure 'GT Trend Volatility (6M SD)' =
+			VAR IsSingleCompleteMonth =
+			    HASONEVALUE ( 'bi vw_gt_keywords'[keyword_slug] )
+			        && HASONEVALUE ( 'bi vw_dim_date_gt'[year_month] )
+			        && SELECTEDVALUE ( 'bi vw_dim_date_gt'[is_partial_month] ) = FALSE ()
+			VAR CurrMonthStart = SELECTEDVALUE ( 'bi vw_dim_date_gt'[month_start_date] )
+			VAR TrailingWindow =
+			    CALCULATETABLE (
+			        'bi vw_gt_monthly',
+			        REMOVEFILTERS ( 'bi vw_dim_date_gt' ),
+			        'bi vw_gt_monthly'[is_partial_month] = FALSE (),
+			        'bi vw_gt_monthly'[date] > EDATE ( CurrMonthStart, -6 ),
+			        'bi vw_gt_monthly'[date] <= CurrMonthStart
+			    )
+			RETURN
+			    IF (
+			        IsSingleCompleteMonth && COUNTROWS ( TrailingWindow ) = 6,
+			        STDEVX.S ( TrailingWindow, 'bi vw_gt_monthly'[interest_index] ),
+			        BLANK ()
+			    )
+		formatString: 0.00
+		displayFolder: 01 Google Trends
+		lineageTag: 586e65bd-94a4-59ed-aad9-c7fa3f094c3c
+
+	/// Month-over-month change in MoM growth rate expressed in percentage points (MoM(t) - MoM(t-1), raw SQL percentage-point units). Single keyword and complete month only; returns BLANK on partial 2026-12 or months 1-2.
+	measure 'GT Trend Acceleration' =
+			VAR IsSingleCompleteMonth =
+			    HASONEVALUE ( 'bi vw_gt_keywords'[keyword_slug] )
+			        && HASONEVALUE ( 'bi vw_dim_date_gt'[year_month] )
+			        && SELECTEDVALUE ( 'bi vw_dim_date_gt'[is_partial_month] ) = FALSE ()
+			VAR CurrMonthStart = SELECTEDVALUE ( 'bi vw_dim_date_gt'[month_start_date] )
+			VAR PriorMonthStart = EDATE ( CurrMonthStart, -1 )
+			VAR CurrMoM =
+			    CALCULATE (
+			        SELECTEDVALUE ( 'bi vw_gt_monthly'[mom_pct_change] ),
+			        REMOVEFILTERS ( 'bi vw_dim_date_gt' ),
+			        'bi vw_gt_monthly'[date] = CurrMonthStart,
+			        'bi vw_gt_monthly'[is_partial_month] = FALSE ()
+			    )
+			VAR PriorMoM =
+			    CALCULATE (
+			        SELECTEDVALUE ( 'bi vw_gt_monthly'[mom_pct_change] ),
+			        REMOVEFILTERS ( 'bi vw_dim_date_gt' ),
+			        'bi vw_gt_monthly'[date] = PriorMonthStart,
+			        'bi vw_gt_monthly'[is_partial_month] = FALSE ()
+			    )
+			RETURN
+			    IF (
+			        IsSingleCompleteMonth && NOT ISBLANK ( CurrMoM ) && NOT ISBLANK ( PriorMoM ),
+			        CurrMoM - PriorMoM,
+			        BLANK ()
+			    )
+		formatString: +0.00" pp";-0.00" pp";0.00" pp"
+		displayFolder: 01 Google Trends
+		lineageTag: 8242ee63-6a96-5fe9-a3f0-bcc337f8ea6d
+
+	/// Daily-total RetailRocket 2015 product view events (2,664,218 overall). Do NOT place on category visuals; use RR Category Views for event-time category slicing.
+	measure 'RR Product Views' = SUM ( 'bi vw_rr_daily_funnel'[view_count] )
+		formatString: #,0
+		displayFolder: 02 RetailRocket
+		lineageTag: 00aee9f1-ccfe-5639-8e02-838cead2fb8f
+
+	/// Daily-total RetailRocket 2015 add-to-cart events (68,966 overall). Do NOT place on category visuals; use RR Category Add-to-Cart Events for event-time category slicing.
+	measure 'RR Add-to-Cart Events' = SUM ( 'bi vw_rr_daily_funnel'[addtocart_count] )
+		formatString: #,0
+		displayFolder: 02 RetailRocket
+		lineageTag: 5ccc3da1-92c5-5e23-bb98-219e17119aca
+
+	/// Daily-total RetailRocket 2015 transaction line-item events (22,457 overall; NOT distinct orders or revenue). Do NOT place on category visuals; use RR Category Transaction Events for event-time category slicing.
+	measure 'RR Transaction Events' = SUM ( 'bi vw_rr_daily_funnel'[transaction_event_count] )
+		formatString: #,0
+		displayFolder: 02 RetailRocket
+		lineageTag: dc4bc98e-ece4-56db-bdc9-eba1713b7ecd
+
+	/// Sum of per-day distinct transactionids in RetailRocket 2015. Caveat: totals 17,674 vs. 17,672 global distinct orders because 2 orders (14083, 14550) span UTC midnight.
+	measure 'RR Distinct Transactions (Daily Sum)' = SUM ( 'bi vw_rr_daily_funnel'[distinct_transaction_count] )
+		formatString: #,0
+		displayFolder: 02 RetailRocket
+		lineageTag: 3fc7f7b6-2ee9-5351-8f60-42aced75e403
+
+	/// Aggregate event-volume ratio (addtocart / view; 2.59% overall). Descriptive volume ratio only; NOT a session-level or user conversion probability.
+	measure 'RR Aggregate Cart-to-View Ratio' = DIVIDE ( [RR Add-to-Cart Events], [RR Product Views] )
+		formatString: 0.00%
+		displayFolder: 02 RetailRocket
+		lineageTag: 389123ec-17eb-5aee-ab59-d850637874fc
+
+	/// Aggregate event-volume ratio (transaction events / view; 0.84% overall). Descriptive volume ratio only; NEVER label as revenue, sales value, or conversion probability.
+	measure 'RR Aggregate Tx-to-View Ratio' = DIVIDE ( [RR Transaction Events], [RR Product Views] )
+		formatString: 0.00%
+		displayFolder: 02 RetailRocket
+		lineageTag: a3517f17-5213-5b6a-b952-2b5acf3c9752
+
+	/// Share of add-to-cart events preceded by a matching (visitor, item) view across global 2015 history (50,084 / 68,966 = 72.62%; 27.38% lack a prior view).
+	measure 'RR Sequential Cart-after-View Rate' = DIVIDE ( SUM ( 'bi vw_rr_daily_funnel'[carts_with_prior_view] ), [RR Add-to-Cart Events] )
+		formatString: 0.00%
+		displayFolder: 02 RetailRocket
+		lineageTag: 4d6c2988-a2df-5bc2-8b7f-c92105717e8c
+
+	/// Share of transaction events preceded by both a matching view and add-to-cart across global 2015 history (18,030 / 22,457 = 80.29%).
+	measure 'RR Sequential Full-Funnel Tx Rate' = DIVIDE ( SUM ( 'bi vw_rr_daily_funnel'[tx_events_with_prior_view_and_cart] ), [RR Transaction Events] )
+		formatString: 0.00%
+		displayFolder: 02 RetailRocket
+		lineageTag: 422bbcac-45c2-5ce5-87c9-77c47c61585b
+
+	/// Deduplicated (visitor, item) pairs with >= 2 views across 235,061 RetailRocket items (306,548 total). Caveat: static item-level grain — ignores date slicers and active event-time category slicers.
+	measure 'RR Repeat-View Pairs' = SUM ( 'bi vw_rr_item_funnel'[repeat_view_pairs] )
+		formatString: #,0
+		displayFolder: 02 RetailRocket
+		lineageTag: 2f0032a5-7179-53be-87a6-45782fd7ce62
+
+	/// RetailRocket 2015 view events attributed to event-time category (zero future snapshot leakage). Responds to 'bi vw_rr_dim_category' and 'bi vw_dim_date_rr'. Totals 2,664,218 incl. -1 Unknown (708,716 / 26.60%); keep category_status visible.
+	measure 'RR Category Views' = SUM ( 'bi vw_rr_daily_category_funnel'[view_count] )
+		formatString: #,0
+		displayFolder: 02 RetailRocket\Event-Time Category
+		lineageTag: ecc6acbb-0e22-5a1e-b6cd-a500003c5326
+
+	/// RetailRocket 2015 add-to-cart events attributed to event-time category (zero future snapshot leakage). Responds to 'bi vw_rr_dim_category' and 'bi vw_dim_date_rr'. Totals 68,966 incl. -1 Unknown (13,933 / 20.20%).
+	measure 'RR Category Add-to-Cart Events' = SUM ( 'bi vw_rr_daily_category_funnel'[addtocart_count] )
+		formatString: #,0
+		displayFolder: 02 RetailRocket\Event-Time Category
+		lineageTag: ae7db317-591f-5920-ad72-ecfb2129b8f0
+
+	/// RetailRocket 2015 transaction line-item events attributed to event-time category (zero future snapshot leakage). Responds to 'bi vw_rr_dim_category' and 'bi vw_dim_date_rr'. Totals 22,457 incl. -1 Unknown (4,783 / 21.30%). Not revenue.
+	measure 'RR Category Transaction Events' = SUM ( 'bi vw_rr_daily_category_funnel'[transaction_event_count] )
+		formatString: #,0
+		displayFolder: 02 RetailRocket\Event-Time Category
+		lineageTag: f131fada-2a84-592b-8ba8-a64e5328e596
+
+	/// Count of retained canonical unique Amazon strict Shoes reviews (3,962,125 total, Jan 2021-Sep 2023). Feedback proxy, NOT unit sales. Visually flag partial month 2023-09 (1,369) and partial year 2023 (609,403).
+	measure 'AMZ Review Volume' = SUM ( 'bi vw_amz_monthly_subcategory'[review_count] )
+		formatString: #,0
+		displayFolder: 03 Amazon Reviews
+		lineageTag: 4b43194b-9221-550b-9f2a-a866b9a2b2b0
+
+	/// Distinct reviewed parent_asin count in a single month (overall strict Shoes catalog only). Non-additive across months and NOT linked to subcategory — returns BLANK when multiple months or any subcategory filter is active.
+	measure 'AMZ Reviewed Products (Monthly)' =
+			IF (
+			    HASONEVALUE ( 'bi vw_dim_date_amz'[year_month] )
+			        && NOT ISFILTERED ( 'bi vw_amz_dim_subcategory' ),
+			    MAX ( 'bi vw_amz_monthly_trends'[distinct_product_count] ),
+			    BLANK ()
+			)
+		formatString: #,0
+		displayFolder: 03 Amazon Reviews
+		lineageTag: 3e90710c-bdc5-5050-98f7-509ec6bc2108
+
+	/// Exact weighted mean star rating (1.0-5.0) computed as SUM(rating_sum) / Review Volume (4.07 overall). Avoids unweighted average-of-averages error.
+	measure 'AMZ Average Rating' = DIVIDE ( SUM ( 'bi vw_amz_monthly_subcategory'[rating_sum] ), [AMZ Review Volume] )
+		formatString: 0.00
+		displayFolder: 03 Amazon Reviews
+		lineageTag: 7ae568b1-bb5c-55d9-9605-2326428a2b1d
+
+	/// Share of 4-star and 5-star reviews (73.8% overall). Reflects typical post-purchase positivity skew (62.02% 5-star), not unbiased market demand.
+	measure 'AMZ Positive Share (4–5★)' =
+			DIVIDE (
+			    SUM ( 'bi vw_amz_monthly_subcategory'[rating_4_count] )
+			        + SUM ( 'bi vw_amz_monthly_subcategory'[rating_5_count] ),
+			    [AMZ Review Volume]
+			)
+		formatString: 0.0%
+		displayFolder: 03 Amazon Reviews
+		lineageTag: 913d8630-063a-54e5-9034-dee85518c9b9
+
+	/// Share of 1-star and 2-star reviews (17.4% overall) across retained Amazon strict Shoes reviews.
+	measure 'AMZ Negative Share (1–2★)' =
+			DIVIDE (
+			    SUM ( 'bi vw_amz_monthly_subcategory'[rating_1_count] )
+			        + SUM ( 'bi vw_amz_monthly_subcategory'[rating_2_count] ),
+			    [AMZ Review Volume]
+			)
+		formatString: 0.0%
+		displayFolder: 03 Amazon Reviews
+		lineageTag: 74da7711-d748-5f21-ae8a-d51374050fe5
+
+	/// Share of reviews marked verified_purchase = 1 (93.5% overall) across retained Amazon strict Shoes reviews.
+	measure 'AMZ Verified Purchase %' = DIVIDE ( SUM ( 'bi vw_amz_monthly_subcategory'[verified_purchase_count] ), [AMZ Review Volume] )
+		formatString: 0.0%
+		displayFolder: 03 Amazon Reviews
+		lineageTag: 038e36d6-299f-57c1-be5f-bde46a854ba0
+
+	/// Net helpful votes divided by review count (0.46 overall). Retains 1 source review with helpful_vote = -1.
+	measure 'AMZ Helpful Votes per Review' = DIVIDE ( SUM ( 'bi vw_amz_monthly_subcategory'[helpful_vote_total] ), [AMZ Review Volume] )
+		formatString: 0.00
+		displayFolder: 03 Amazon Reviews
+		lineageTag: e89d46d4-d2e8-5559-87a2-17132beeb6e7
+
+	/// Share of reviews containing non-whitespace text (99.6% overall). 14,889 whitespace-only reviews are retained here but excluded from future NLP inputs.
+	measure 'AMZ Text Availability %' =
+			DIVIDE (
+			    [AMZ Review Volume] - SUM ( 'bi vw_amz_monthly_subcategory'[empty_text_count] ),
+			    [AMZ Review Volume]
+			)
+		formatString: 0.0%
+		displayFolder: 03 Amazon Reviews
+		lineageTag: 143ec100-ad97-5a22-96f8-26eb77a74371
+
+	/// Share of reviews containing one or more user-uploaded images (8.0% overall).
+	measure 'AMZ Image Availability %' = DIVIDE ( SUM ( 'bi vw_amz_monthly_subcategory'[has_images_count] ), [AMZ Review Volume] )
+		formatString: 0.0%
+		displayFolder: 03 Amazon Reviews
+		lineageTag: 2ef39cf4-aeec-5119-918d-9dfb0e5ae365
+
+	column Placeholder
+		isHidden
+		formatString: 0
+		lineageTag: 6232fc58-7243-4a08-8d71-cef05f1363a6
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Placeholder]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = calculated
+		mode: import
+		source = ROW("Placeholder", BLANK())
+
+	annotation PBI_Id = ba2c2ce73991490d9d12007ef29b3a20
+

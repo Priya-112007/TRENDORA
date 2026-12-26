@@ -1,0 +1,41 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["bi vw_dim_date_gt","bi vw_dim_date_rr","bi vw_dim_date_amz","bi vw_gt_keywords","bi vw_gt_monthly","bi vw_rr_dim_category","bi vw_rr_daily_funnel","bi vw_rr_item_funnel","bi vw_amz_dim_subcategory","bi vw_amz_monthly_subcategory","bi vw_amz_monthly_trends","bi vw_amz_reviewed_products","bi vw_cross_dataset_monthly","bi vw_rr_daily_category_funnel"]
+
+annotation PBI_ProTooling = ["TMDLView_Desktop","DevMode"]
+
+ref table 'bi vw_dim_date_gt'
+ref table DateTableTemplate_24abac3e-987e-4902-b90f-ade69b9d9599
+ref table 'bi vw_dim_date_rr'
+ref table 'bi vw_dim_date_amz'
+ref table 'bi vw_gt_keywords'
+ref table LocalDateTable_21b62e88-12e6-4f99-8255-4eb86dc24059
+ref table LocalDateTable_8b059614-4b34-448e-a1bb-241f33785d20
+ref table LocalDateTable_5449c6bb-63e4-493b-b5f3-5542fbd1d9ee
+ref table LocalDateTable_b6fbd67c-471b-4712-a0ba-4cc19579d65b
+ref table 'bi vw_gt_monthly'
+ref table 'bi vw_rr_dim_category'
+ref table 'bi vw_rr_daily_funnel'
+ref table 'bi vw_rr_item_funnel'
+ref table 'bi vw_amz_dim_subcategory'
+ref table 'bi vw_amz_monthly_subcategory'
+ref table 'bi vw_amz_monthly_trends'
+ref table 'bi vw_amz_reviewed_products'
+ref table LocalDateTable_fafd6771-fe89-403f-808f-81e164f76555
+ref table LocalDateTable_88010a59-0226-4378-a6cf-f979f4bb558e
+ref table 'bi vw_cross_dataset_monthly'
+ref table LocalDateTable_b1fa720d-3ff0-4eeb-97dc-8faaf86954c1
+ref table 'bi vw_rr_daily_category_funnel'
+ref table _Measures
+
+ref cultureInfo en-US
+

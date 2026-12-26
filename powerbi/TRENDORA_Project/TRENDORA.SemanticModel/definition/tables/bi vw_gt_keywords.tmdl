@@ -1,0 +1,176 @@
+table 'bi vw_gt_keywords'
+	lineageTag: 74bb24e2-f34c-42e0-9024-be6378afbbe4
+
+	column keyword_slug
+		dataType: string
+		lineageTag: 2f76a070-777e-4ffa-8b6b-88eb1e761d3b
+		summarizeBy: none
+		sourceColumn: keyword_slug
+
+		annotation SummarizationSetBy = Automatic
+
+	column keyword
+		dataType: string
+		lineageTag: 5bbcbecb-fd64-40a4-949e-ab24a17d0db5
+		summarizeBy: none
+		sourceColumn: keyword
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_file
+		dataType: string
+		lineageTag: d9e25182-a266-47bc-bc80-632086beaad4
+		summarizeBy: none
+		sourceColumn: source_file
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_independently_normalized
+		dataType: boolean
+		isHidden
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 08995d84-5abc-4404-b6b6-c5b26b66e086
+		summarizeBy: none
+		sourceColumn: is_independently_normalized
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column export_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: e6d2f73a-3c6c-41d8-a0aa-0286efb137a0
+		summarizeBy: none
+		sourceColumn: export_date
+
+		variation Variation
+			isDefault
+			relationship: 04961d4e-2113-4adb-b92d-f4cf3bca8a0b
+			defaultHierarchy: LocalDateTable_21b62e88-12e6-4f99-8255-4eb86dc24059.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column first_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 2912513c-ec70-4941-81e7-b3700d62a086
+		summarizeBy: none
+		sourceColumn: first_date
+
+		variation Variation
+			isDefault
+			relationship: 0333a822-0b96-4a44-b0d1-025765e34187
+			defaultHierarchy: LocalDateTable_8b059614-4b34-448e-a1bb-241f33785d20.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column last_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ef163a81-7240-465e-962d-8f35670b699b
+		summarizeBy: none
+		sourceColumn: last_date
+
+		variation Variation
+			isDefault
+			relationship: 9a4b1fb9-a928-4245-ad0b-d3805c19c6ac
+			defaultHierarchy: LocalDateTable_5449c6bb-63e4-493b-b5f3-5542fbd1d9ee.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column total_months
+		dataType: int64
+		formatString: 0
+		lineageTag: bf879370-aedb-44d5-bb7c-3b2382a9b481
+		summarizeBy: sum
+		sourceColumn: total_months
+
+		annotation SummarizationSetBy = Automatic
+
+	column complete_months
+		dataType: int64
+		formatString: 0
+		lineageTag: 5616c1fd-ef66-4270-8968-c35016dd1d72
+		summarizeBy: sum
+		sourceColumn: complete_months
+
+		annotation SummarizationSetBy = Automatic
+
+	column series_min
+		dataType: int64
+		formatString: 0
+		lineageTag: b581fa80-a634-4013-b84e-331eb37fe9ca
+		summarizeBy: sum
+		sourceColumn: series_min
+
+		annotation SummarizationSetBy = Automatic
+
+	column series_max
+		dataType: int64
+		formatString: 0
+		lineageTag: bb3ac2fd-3270-41a4-806d-ba0ef9429096
+		summarizeBy: sum
+		sourceColumn: series_max
+
+		annotation SummarizationSetBy = Automatic
+
+	column peak_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 5b5c3972-9338-4e0b-833e-cdc1deb57323
+		summarizeBy: none
+		sourceColumn: peak_date
+
+		variation Variation
+			isDefault
+			relationship: 24ccdfac-8caa-4119-9749-149f67612fdd
+			defaultHierarchy: LocalDateTable_b6fbd67c-471b-4712-a0ba-4cc19579d65b.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column peak_interest_index
+		dataType: int64
+		formatString: 0
+		lineageTag: 73bd93d6-9677-429e-b829-7ed1b1ddc4f3
+		summarizeBy: sum
+		sourceColumn: peak_interest_index
+
+		annotation SummarizationSetBy = Automatic
+
+	column peak_is_partial_month
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 51669a4c-14c6-47e1-aa94-84a4b18c7af5
+		summarizeBy: none
+		sourceColumn: peak_is_partial_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column normalization_warning
+		dataType: string
+		lineageTag: 0892bd8c-f030-45a7-b098-4baeb1ab01fd
+		summarizeBy: none
+		sourceColumn: normalization_warning
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'bi vw_gt_keywords' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost", "TRENDORA_DW"),
+				    bi_vw_gt_keywords = Source{[Schema="bi",Item="vw_gt_keywords"]}[Data]
+				in
+				    bi_vw_gt_keywords
+
+	annotation PBI_ResultType = Table
+

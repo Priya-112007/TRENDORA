@@ -1,0 +1,126 @@
+table 'bi vw_dim_date_amz'
+	lineageTag: 221b0d56-badf-4002-bc7d-f5fcdced060a
+	dataCategory: Time
+
+	column full_date
+		dataType: dateTime
+		isKey
+		formatString: Long Date
+		lineageTag: b8c504b9-890f-4d67-a4a7-e06cd73fb7f7
+		summarizeBy: none
+		sourceColumn: full_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: de9c29da-c1c7-48f4-9681-faed60df9c42
+		summarizeBy: sum
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column year_month
+		dataType: string
+		lineageTag: d2d092cb-287a-498d-9b6f-e91420be4011
+		summarizeBy: none
+		sourceColumn: year_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_start_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: e6041d8d-a414-4dd6-926d-43e9ace8ef71
+		summarizeBy: none
+		sourceColumn: month_start_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column year_num
+		dataType: int64
+		formatString: 0
+		lineageTag: 7354ef11-75a0-4471-957e-06adbaa58f37
+		summarizeBy: sum
+		sourceColumn: year_num
+
+		annotation SummarizationSetBy = Automatic
+
+	column quarter_num
+		dataType: int64
+		formatString: 0
+		lineageTag: b403e738-0b36-43fd-bfab-c88c456b9fe6
+		summarizeBy: sum
+		sourceColumn: quarter_num
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_num
+		dataType: int64
+		formatString: 0
+		lineageTag: d95e9f3b-9169-414a-8b50-3e8eb3b8e27b
+		summarizeBy: sum
+		sourceColumn: month_num
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_name
+		dataType: string
+		lineageTag: 32d2d2ec-2888-43c0-9693-6866d1bc1a9f
+		summarizeBy: none
+		sourceColumn: month_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_of_month
+		dataType: int64
+		formatString: 0
+		lineageTag: 2e54c355-1abc-486a-afcb-1c558794a54b
+		summarizeBy: sum
+		sourceColumn: day_of_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_of_week_iso
+		dataType: int64
+		formatString: 0
+		lineageTag: b1b5ec95-e08a-42be-bf95-09fafc8750bd
+		summarizeBy: sum
+		sourceColumn: day_of_week_iso
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_partial_month
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 476aaeff-5189-413b-9f4a-9eed4392a106
+		summarizeBy: none
+		sourceColumn: is_partial_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_partial_year
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: b8f9e896-f136-4639-88f3-904506fc2165
+		summarizeBy: none
+		sourceColumn: is_partial_year
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'bi vw_dim_date_amz' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost", "TRENDORA_DW"),
+				    bi_vw_dim_date_amz = Source{[Schema="bi",Item="vw_dim_date_amz"]}[Data]
+				in
+				    bi_vw_dim_date_amz
+
+	annotation PBI_ResultType = Table
+

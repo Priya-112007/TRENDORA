@@ -1,0 +1,217 @@
+table 'bi vw_rr_item_funnel'
+	lineageTag: e498eefb-c23f-4873-b48c-c036f5b2caf8
+
+	column itemid
+		dataType: int64
+		formatString: 0
+		lineageTag: fc167b51-a4b9-4119-98ab-3c02d54d8019
+		summarizeBy: sum
+		sourceColumn: itemid
+
+		annotation SummarizationSetBy = Automatic
+
+	column view_count
+		dataType: int64
+		formatString: 0
+		lineageTag: d2fe8979-5303-4261-92b4-3eae8d5d47fb
+		summarizeBy: sum
+		sourceColumn: view_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column addtocart_count
+		dataType: int64
+		formatString: 0
+		lineageTag: a2389691-8561-40ef-a4fc-ff3e1903f193
+		summarizeBy: sum
+		sourceColumn: addtocart_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column transaction_event_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 03ccf4f6-c7c6-4ad7-a34c-38ccfa81262d
+		summarizeBy: sum
+		sourceColumn: transaction_event_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column distinct_transaction_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 6d993b4c-f366-485f-a351-37602f048c19
+		summarizeBy: sum
+		sourceColumn: distinct_transaction_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column unique_visitors_total
+		dataType: int64
+		formatString: 0
+		lineageTag: 82aba287-485a-4645-b976-8b6f8f870c5c
+		summarizeBy: sum
+		sourceColumn: unique_visitors_total
+
+		annotation SummarizationSetBy = Automatic
+
+	column unique_view_visitors
+		dataType: int64
+		formatString: 0
+		lineageTag: 10f2e283-8b2a-43aa-adc5-e843adbd1f4f
+		summarizeBy: sum
+		sourceColumn: unique_view_visitors
+
+		annotation SummarizationSetBy = Automatic
+
+	column repeat_view_pairs
+		dataType: int64
+		formatString: 0
+		lineageTag: 85aec6ab-6efc-422b-9799-be18ae558fe4
+		summarizeBy: sum
+		sourceColumn: repeat_view_pairs
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_view
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: b75a8e28-dbc3-4140-a317-7dab090c2fab
+		summarizeBy: none
+		sourceColumn: has_view
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_addtocart
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: fb256567-6fff-4cc6-9eff-a62c70521341
+		summarizeBy: none
+		sourceColumn: has_addtocart
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_transaction
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: c52fa4d9-6fdc-4e4e-ad96-ff6e7ea9513c
+		summarizeBy: none
+		sourceColumn: has_transaction
+
+		annotation SummarizationSetBy = Automatic
+
+	column agg_ratio_cart_to_view
+		dataType: double
+		lineageTag: 3d31f713-16ce-4a57-acf7-12aef70b2ebc
+		summarizeBy: sum
+		sourceColumn: agg_ratio_cart_to_view
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column agg_ratio_tx_event_to_view
+		dataType: double
+		lineageTag: 677636c1-63b7-4e70-ad46-fb20337556e0
+		summarizeBy: sum
+		sourceColumn: agg_ratio_tx_event_to_view
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column carts_with_prior_view
+		dataType: int64
+		formatString: 0
+		lineageTag: fa4f35f2-1350-4524-9f55-ca40d75fa241
+		summarizeBy: sum
+		sourceColumn: carts_with_prior_view
+
+		annotation SummarizationSetBy = Automatic
+
+	column tx_events_with_prior_view
+		dataType: int64
+		formatString: 0
+		lineageTag: ebe89e92-edce-4567-a693-ec72b3009836
+		summarizeBy: sum
+		sourceColumn: tx_events_with_prior_view
+
+		annotation SummarizationSetBy = Automatic
+
+	column tx_events_with_prior_cart
+		dataType: int64
+		formatString: 0
+		lineageTag: 154f5df8-9873-423f-8383-9c95311955d3
+		summarizeBy: sum
+		sourceColumn: tx_events_with_prior_cart
+
+		annotation SummarizationSetBy = Automatic
+
+	column tx_events_with_prior_view_and_cart
+		dataType: int64
+		formatString: 0
+		lineageTag: 73fe11b9-e663-4cec-bb3c-d459f2b5249a
+		summarizeBy: sum
+		sourceColumn: tx_events_with_prior_view_and_cart
+
+		annotation SummarizationSetBy = Automatic
+
+	column latest_categoryid
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7bd821df-d654-4440-a306-10b63447bb10
+		summarizeBy: sum
+		sourceColumn: latest_categoryid
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column latest_available
+		dataType: int64
+		formatString: 0
+		lineageTag: 00eaffb6-ec91-4497-9352-c169ec81c534
+		summarizeBy: sum
+		sourceColumn: latest_available
+
+		annotation SummarizationSetBy = Automatic
+
+	column category_changed_flag
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: d0262ba0-d8ae-43c9-969e-55503a24709e
+		summarizeBy: none
+		sourceColumn: category_changed_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column available_changed_flag
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 5f72d389-9807-4469-b9e6-cf8162289d4a
+		summarizeBy: none
+		sourceColumn: available_changed_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column in_item_properties
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: f4cb6172-db8a-425c-b052-10b78c699c4f
+		summarizeBy: none
+		sourceColumn: in_item_properties
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'bi vw_rr_item_funnel' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost", "TRENDORA_DW"),
+				    bi_vw_rr_item_funnel = Source{[Schema="bi",Item="vw_rr_item_funnel"]}[Data]
+				in
+				    bi_vw_rr_item_funnel
+
+	annotation PBI_ResultType = Table
+

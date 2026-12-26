@@ -1,0 +1,120 @@
+table 'bi vw_gt_monthly'
+	lineageTag: df7e530f-e5dd-4840-a4b5-b31cc22d6442
+
+	column date
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: f3cfd445-c0df-493a-8104-eaf6ee2ba9ef
+		summarizeBy: none
+		sourceColumn: date
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column year_month
+		dataType: string
+		lineageTag: bc5e4780-0cd3-464c-b508-f12ed4dbabe3
+		summarizeBy: none
+		sourceColumn: year_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: b0e7ecf3-3f08-41b0-b860-e2de28051e87
+		summarizeBy: sum
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column month
+		dataType: int64
+		formatString: 0
+		lineageTag: aefa0943-c0af-48fa-80af-2890380892ad
+		summarizeBy: sum
+		sourceColumn: month
+
+		annotation SummarizationSetBy = Automatic
+
+	column keyword_slug
+		dataType: string
+		isHidden
+		lineageTag: 72ab68d4-4361-4d4f-b83b-69daa8ce2d91
+		summarizeBy: none
+		sourceColumn: keyword_slug
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column keyword
+		dataType: string
+		lineageTag: 162efdf7-40e0-4cce-95ae-24ee006aad5f
+		summarizeBy: none
+		sourceColumn: keyword
+
+		annotation SummarizationSetBy = Automatic
+
+	column interest_index
+		dataType: int64
+		formatString: 0
+		lineageTag: e8689062-f265-4f02-9075-04b936081d19
+		summarizeBy: sum
+		sourceColumn: interest_index
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_partial_month
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: d1eaa3c0-ca44-4701-9565-69340a213ec2
+		summarizeBy: none
+		sourceColumn: is_partial_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_independently_normalized
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: d3a98ca2-7c22-4de3-aeac-6a606b45ce62
+		summarizeBy: none
+		sourceColumn: is_independently_normalized
+
+		annotation SummarizationSetBy = Automatic
+
+	column mom_pct_change
+		dataType: double
+		lineageTag: 6cd64711-0670-458b-b6d8-c7d4acc90708
+		summarizeBy: sum
+		sourceColumn: mom_pct_change
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column yoy_pct_change
+		dataType: double
+		lineageTag: 60f48455-abda-4c16-92ab-bb4441ca6fca
+		summarizeBy: sum
+		sourceColumn: yoy_pct_change
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'bi vw_gt_monthly' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost", "TRENDORA_DW"),
+				    bi_vw_gt_monthly = Source{[Schema="bi",Item="vw_gt_monthly"]}[Data]
+				in
+				    bi_vw_gt_monthly
+
+	annotation PBI_ResultType = Table
+

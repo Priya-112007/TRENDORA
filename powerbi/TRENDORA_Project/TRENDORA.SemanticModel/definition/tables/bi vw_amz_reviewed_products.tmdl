@@ -1,0 +1,269 @@
+table 'bi vw_amz_reviewed_products'
+	lineageTag: 2a301cfc-147a-44fb-a804-988c1782cd48
+
+	column parent_asin
+		dataType: string
+		lineageTag: d7f9eb35-ea84-45f4-bea6-ca3fec2bac4a
+		summarizeBy: none
+		sourceColumn: parent_asin
+
+		annotation SummarizationSetBy = Automatic
+
+	column title
+		dataType: string
+		lineageTag: 7ff67e8b-9d4f-4071-98df-4d34821b67e1
+		summarizeBy: none
+		sourceColumn: title
+
+		annotation SummarizationSetBy = Automatic
+
+	column store
+		dataType: string
+		lineageTag: bfc7ff59-1ea0-4048-9c16-60f91ba2a2f5
+		summarizeBy: none
+		sourceColumn: store
+
+		annotation SummarizationSetBy = Automatic
+
+	column main_category
+		dataType: string
+		lineageTag: f22591e7-f25f-42dd-a43a-27fd703c038f
+		summarizeBy: none
+		sourceColumn: main_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column footwear_subcategory
+		dataType: string
+		isHidden
+		lineageTag: 20a65498-9fe5-41c5-b99f-b3906b61612c
+		summarizeBy: none
+		sourceColumn: footwear_subcategory
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column catalog_average_rating
+		dataType: double
+		lineageTag: 4548d99d-6a59-40fb-88b1-5598945708a4
+		summarizeBy: sum
+		sourceColumn: catalog_average_rating
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column catalog_rating_number
+		dataType: int64
+		formatString: 0
+		lineageTag: c3efc50d-8698-4ee2-a180-e017c780d4f8
+		summarizeBy: sum
+		sourceColumn: catalog_rating_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column price
+		dataType: double
+		lineageTag: 53fcb537-1569-4902-a82a-771e86028748
+		summarizeBy: sum
+		sourceColumn: price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column price_is_zero
+		dataType: boolean
+		isHidden
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 450a233a-281a-41ca-8a4d-d9cb28e964bc
+		summarizeBy: none
+		sourceColumn: price_is_zero
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column price_was_placeholder
+		dataType: boolean
+		isHidden
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 5fc5cb76-1fef-41fe-a4f0-581b591adb21
+		summarizeBy: none
+		sourceColumn: price_was_placeholder
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_nike
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: e6399548-9b88-42f8-b576-13cf346e8f4e
+		summarizeBy: none
+		sourceColumn: is_nike
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_adidas
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 5784303d-0888-4f61-a274-301e0f9f0bda
+		summarizeBy: none
+		sourceColumn: is_adidas
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_running
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 0dff85e0-4932-4236-ac57-e297347e2308
+		summarizeBy: none
+		sourceColumn: is_running
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_sneaker
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: c38499e6-061c-49b1-8ff3-c11c59dc2ccf
+		summarizeBy: none
+		sourceColumn: is_sneaker
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_sports_athletic
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 6373426f-1616-4fd7-bc47-b0a561f16153
+		summarizeBy: none
+		sourceColumn: is_sports_athletic
+
+		annotation SummarizationSetBy = Automatic
+
+	column review_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 7ac8f153-344d-459b-828c-289106874898
+		summarizeBy: sum
+		sourceColumn: review_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column review_average_rating
+		dataType: double
+		lineageTag: 4860976f-06a8-4b5f-bd21-9fba78dc99d2
+		summarizeBy: sum
+		sourceColumn: review_average_rating
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column rating_1_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 5f9560f7-c77d-4fdc-8deb-37f812b2ecae
+		summarizeBy: sum
+		sourceColumn: rating_1_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column rating_2_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 94f8874f-d1b8-4eab-99eb-2c9f2f2739c8
+		summarizeBy: sum
+		sourceColumn: rating_2_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column rating_3_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 8c30f6a3-21f6-477f-bba2-1d6240de0b17
+		summarizeBy: sum
+		sourceColumn: rating_3_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column rating_4_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 30fea724-3b59-4d51-ab35-4d9f972ce525
+		summarizeBy: sum
+		sourceColumn: rating_4_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column rating_5_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 66d1ca95-a947-4c25-8bde-0d94cdb22733
+		summarizeBy: sum
+		sourceColumn: rating_5_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column verified_purchase_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 46f9a7ed-f535-4396-8516-15922fb182dd
+		summarizeBy: sum
+		sourceColumn: verified_purchase_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column helpful_vote_total
+		dataType: int64
+		formatString: 0
+		lineageTag: 1a7cecee-2def-4935-b2ec-c945d7827fbd
+		summarizeBy: sum
+		sourceColumn: helpful_vote_total
+
+		annotation SummarizationSetBy = Automatic
+
+	column first_review_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 1462aeed-2dbb-4eb3-9c06-85be8664b302
+		summarizeBy: none
+		sourceColumn: first_review_date
+
+		variation Variation
+			isDefault
+			relationship: fbe917cd-5b45-43a3-9e93-cb0491038504
+			defaultHierarchy: LocalDateTable_fafd6771-fe89-403f-808f-81e164f76555.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column last_review_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8641250b-6b0c-463a-b4c0-d891069f0afe
+		summarizeBy: none
+		sourceColumn: last_review_date
+
+		variation Variation
+			isDefault
+			relationship: 11dc2356-da67-4dc1-8a0d-cc97b398689d
+			defaultHierarchy: LocalDateTable_88010a59-0226-4378-a6cf-f979f4bb558e.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition 'bi vw_amz_reviewed_products' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost", "TRENDORA_DW"),
+				    bi_vw_amz_reviewed_products = Source{[Schema="bi",Item="vw_amz_reviewed_products"]}[Data]
+				in
+				    bi_vw_amz_reviewed_products
+
+	annotation PBI_ResultType = Table
+

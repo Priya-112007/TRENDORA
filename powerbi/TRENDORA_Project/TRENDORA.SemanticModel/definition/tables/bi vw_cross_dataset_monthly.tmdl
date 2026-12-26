@@ -1,0 +1,176 @@
+table 'bi vw_cross_dataset_monthly'
+	lineageTag: deb19073-fe88-43d2-b304-8b007332fbd9
+
+	column month_start
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 85c49bd7-edea-4f82-abbc-b30119813d6d
+		summarizeBy: none
+		sourceColumn: month_start
+
+		variation Variation
+			isDefault
+			relationship: 9c51f1bd-1d86-48c1-a6a9-8dc540488db1
+			defaultHierarchy: LocalDateTable_b1fa720d-3ff0-4eeb-97dc-8faaf86954c1.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column year_month
+		dataType: string
+		lineageTag: 67b42bc0-fa22-4531-96ef-ed955b050c63
+		summarizeBy: none
+		sourceColumn: year_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column year_num
+		dataType: int64
+		formatString: 0
+		lineageTag: dc7e50bd-7e91-4ff7-aa6a-960b40319ec2
+		summarizeBy: sum
+		sourceColumn: year_num
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_num
+		dataType: int64
+		formatString: 0
+		lineageTag: fd54ebbf-d0e2-45df-8a08-339fce7b5bb7
+		summarizeBy: sum
+		sourceColumn: month_num
+
+		annotation SummarizationSetBy = Automatic
+
+	column gt_adidas_shoes_index
+		dataType: int64
+		formatString: 0
+		lineageTag: 0af6c7a7-d320-4a56-bb33-1e30ea938dc8
+		summarizeBy: sum
+		sourceColumn: gt_adidas_shoes_index
+
+		annotation SummarizationSetBy = Automatic
+
+	column gt_nike_shoes_index
+		dataType: int64
+		formatString: 0
+		lineageTag: b13d30fd-67f2-45c9-8fbf-ebd4542b7576
+		summarizeBy: sum
+		sourceColumn: gt_nike_shoes_index
+
+		annotation SummarizationSetBy = Automatic
+
+	column gt_running_shoes_index
+		dataType: int64
+		formatString: 0
+		lineageTag: de554e62-5043-4cbf-b5b2-57791423de15
+		summarizeBy: sum
+		sourceColumn: gt_running_shoes_index
+
+		annotation SummarizationSetBy = Automatic
+
+	column gt_sneakers_index
+		dataType: int64
+		formatString: 0
+		lineageTag: acf7e117-03e8-410b-9d28-9b38f67a6b74
+		summarizeBy: sum
+		sourceColumn: gt_sneakers_index
+
+		annotation SummarizationSetBy = Automatic
+
+	column gt_sports_shoes_index
+		dataType: int64
+		formatString: 0
+		lineageTag: cb0b7e64-45f8-4d05-b4c9-d80572cdc7d8
+		summarizeBy: sum
+		sourceColumn: gt_sports_shoes_index
+
+		annotation SummarizationSetBy = Automatic
+
+	column gt_is_partial_month
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 0f8e5ee1-88a1-4f7d-9a22-c632e8f356e1
+		summarizeBy: none
+		sourceColumn: gt_is_partial_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column amz_review_count
+		dataType: int64
+		formatString: 0
+		lineageTag: b77997ba-5548-4023-b97f-d835fb0e2716
+		summarizeBy: sum
+		sourceColumn: amz_review_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column amz_distinct_product_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 7503d66d-d606-4a27-9de2-8f3ccee6588a
+		summarizeBy: sum
+		sourceColumn: amz_distinct_product_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column amz_average_rating
+		dataType: double
+		lineageTag: cc01f371-5f0b-4265-9f1c-bc07cae1d8e4
+		summarizeBy: sum
+		sourceColumn: amz_average_rating
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column amz_is_partial_month
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 1c256f96-b301-4b02-927f-cc92f139a081
+		summarizeBy: none
+		sourceColumn: amz_is_partial_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column amz_is_partial_year
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 646705b1-7a04-4aae-a9d6-ae2a4d58a9ba
+		summarizeBy: none
+		sourceColumn: amz_is_partial_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_overlap_month
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 67c0d56e-943f-48da-b0fa-fb2303032afc
+		summarizeBy: none
+		sourceColumn: is_overlap_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_complete_overlap_month
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: e3a760a0-a5ad-4463-8de9-a7ad20051c43
+		summarizeBy: none
+		sourceColumn: is_complete_overlap_month
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'bi vw_cross_dataset_monthly' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost", "TRENDORA_DW"),
+				    bi_vw_cross_dataset_monthly = Source{[Schema="bi",Item="vw_cross_dataset_monthly"]}[Data]
+				in
+				    bi_vw_cross_dataset_monthly
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

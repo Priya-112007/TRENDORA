@@ -1,0 +1,183 @@
+table 'bi vw_amz_monthly_subcategory'
+	lineageTag: d9aabb3a-dd14-4d17-9aee-b5605c984149
+
+	column review_month_start
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: 63c96bd5-d3a0-44ab-88e5-8a9b9749f296
+		summarizeBy: none
+		sourceColumn: review_month_start
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column review_month
+		dataType: string
+		lineageTag: c0675a87-0505-4d43-ac1f-dac9d345bbd6
+		summarizeBy: none
+		sourceColumn: review_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column review_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 5b754ade-1ee6-432e-8017-2ba78995e2c0
+		summarizeBy: sum
+		sourceColumn: review_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column footwear_subcategory
+		dataType: string
+		isHidden
+		lineageTag: 1b40d095-f1cd-4f71-8aef-8e7bec6c98c3
+		summarizeBy: none
+		sourceColumn: footwear_subcategory
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column review_count
+		dataType: int64
+		formatString: 0
+		lineageTag: fecea57a-2969-4e21-b7c6-f3c7ad394c05
+		summarizeBy: sum
+		sourceColumn: review_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column rating_sum
+		dataType: double
+		lineageTag: 69ee8df9-0798-48bb-a642-fcc5b7115c3c
+		summarizeBy: sum
+		sourceColumn: rating_sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column rating_1_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 54b1782e-c09b-4a03-b6e7-8b8fde0c4e1a
+		summarizeBy: sum
+		sourceColumn: rating_1_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column rating_2_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 1f312108-6ddc-43be-9f6f-7ff9d9890c98
+		summarizeBy: sum
+		sourceColumn: rating_2_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column rating_3_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 15e4fe5a-c26c-427d-981b-85b453d748bf
+		summarizeBy: sum
+		sourceColumn: rating_3_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column rating_4_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 2ee1f812-a77c-4e9a-80e6-47e3fd8d2f63
+		summarizeBy: sum
+		sourceColumn: rating_4_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column rating_5_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 4af95690-489c-44dc-a26f-d96f8d9306f9
+		summarizeBy: sum
+		sourceColumn: rating_5_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column verified_purchase_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 9dff8252-3e2e-422f-9f8e-a648f21d05a2
+		summarizeBy: sum
+		sourceColumn: verified_purchase_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column helpful_vote_total
+		dataType: int64
+		formatString: 0
+		lineageTag: b590fa56-0bb1-46ab-a3a5-c832ec00c656
+		summarizeBy: sum
+		sourceColumn: helpful_vote_total
+
+		annotation SummarizationSetBy = Automatic
+
+	column negative_helpful_vote_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 93eac6c7-2663-441b-8715-c9fbb3558165
+		summarizeBy: sum
+		sourceColumn: negative_helpful_vote_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column empty_text_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 84f352a4-d439-4180-8af2-3568f833f7a0
+		summarizeBy: sum
+		sourceColumn: empty_text_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_images_count
+		dataType: int64
+		formatString: 0
+		lineageTag: e0160e96-3b6d-434e-a00f-edb5f87cf4b5
+		summarizeBy: sum
+		sourceColumn: has_images_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_partial_month
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: db81746f-50c4-440c-b91d-7325a88a4a26
+		summarizeBy: none
+		sourceColumn: is_partial_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_partial_year
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: d6fb4814-27cf-4abc-a21c-19aee168e748
+		summarizeBy: none
+		sourceColumn: is_partial_year
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'bi vw_amz_monthly_subcategory' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost", "TRENDORA_DW"),
+				    bi_vw_amz_monthly_subcategory = Source{[Schema="bi",Item="vw_amz_monthly_subcategory"]}[Data]
+				in
+				    bi_vw_amz_monthly_subcategory
+
+	annotation PBI_ResultType = Table
+

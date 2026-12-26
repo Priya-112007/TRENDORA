@@ -1,0 +1,216 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 965.75304283231912,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1544.4292111236837,
+            "y": 480.25054078681455
+          },
+          "nodeIndex": "bi vw_amz_dim_subcategory",
+          "nodeLineageTag": "2242391e-36d8-4448-af39-7d30f7e5f98d",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1134.4135578821508,
+            "y": 476.01565324153268
+          },
+          "nodeIndex": "bi vw_amz_monthly_subcategory",
+          "nodeLineageTag": "d9aabb3a-dd14-4d17-9aee-b5605c984149",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1544.4292111236834,
+            "y": 841.15295174902712
+          },
+          "nodeIndex": "bi vw_amz_monthly_trends",
+          "nodeLineageTag": "53353f28-3b08-41ba-bdc3-413dc9617e41",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1170.7011174084248,
+            "y": 0
+          },
+          "nodeIndex": "bi vw_amz_reviewed_products",
+          "nodeLineageTag": "2a301cfc-147a-44fb-a804-988c1782cd48",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 424.23406634985224,
+            "y": 588.44410854305067
+          },
+          "nodeIndex": "bi vw_cross_dataset_monthly",
+          "nodeLineageTag": "deb19073-fe88-43d2-b304-8b007332fbd9",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 848.4681326997046,
+            "y": 278.74240122551595
+          },
+          "nodeIndex": "bi vw_dim_date_amz",
+          "nodeLineageTag": "221b0d56-badf-4002-bc7d-f5fcdced060a",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 1024.2743629263246
+          },
+          "nodeIndex": "bi vw_dim_date_gt",
+          "nodeLineageTag": "873d3ef7-c8e0-49dd-a061-ee766606da20",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1963.1901978040551,
+            "y": 512.13718146316228
+          },
+          "nodeIndex": "bi vw_dim_date_rr",
+          "nodeLineageTag": "2b4b4ca2-a491-45ab-bc88-ac7610dbd2c6",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 609.27947983395143,
+            "y": 174.59310649429125
+          },
+          "nodeIndex": "bi vw_gt_keywords",
+          "nodeLineageTag": "74bb24e2-f34c-42e0-9024-be6378afbbe4",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 185.04541348409919,
+            "y": 587.84526015428651
+          },
+          "nodeIndex": "bi vw_gt_monthly",
+          "nodeLineageTag": "df7e530f-e5dd-4840-a4b5-b31cc22d6442",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3638.2341445255406,
+            "y": 538.13718146316228
+          },
+          "nodeIndex": "bi vw_rr_daily_category_funnel",
+          "nodeLineageTag": "7ea74175-f73b-4328-a692-b5a5d804bcbb",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2381.9511844844264,
+            "y": 512.13718146316228
+          },
+          "nodeIndex": "bi vw_rr_daily_funnel",
+          "nodeLineageTag": "fae416ed-f946-4b38-a063-2762f181f4fe",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2800.7121711647978,
+            "y": 512.13718146316228
+          },
+          "nodeIndex": "bi vw_rr_dim_category",
+          "nodeLineageTag": "e22c203e-c078-440f-80df-d8412455ee21",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3219.4731578451692,
+            "y": 512.13718146316228
+          },
+          "nodeIndex": "bi vw_rr_item_funnel",
+          "nodeLineageTag": "e498eefb-c23f-4873-b48c-c036f5b2caf8",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 4206.2341445255406,
+            "y": 562.13718146316228
+          },
+          "nodeIndex": "_Measures",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 25.3480954441333,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

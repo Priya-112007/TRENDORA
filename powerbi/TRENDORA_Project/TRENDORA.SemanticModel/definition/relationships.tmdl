@@ -1,0 +1,76 @@
+relationship 04961d4e-2113-4adb-b92d-f4cf3bca8a0b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'bi vw_gt_keywords'.export_date
+	toColumn: LocalDateTable_21b62e88-12e6-4f99-8255-4eb86dc24059.Date
+
+relationship 0333a822-0b96-4a44-b0d1-025765e34187
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'bi vw_gt_keywords'.first_date
+	toColumn: LocalDateTable_8b059614-4b34-448e-a1bb-241f33785d20.Date
+
+relationship 9a4b1fb9-a928-4245-ad0b-d3805c19c6ac
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'bi vw_gt_keywords'.last_date
+	toColumn: LocalDateTable_5449c6bb-63e4-493b-b5f3-5542fbd1d9ee.Date
+
+relationship 24ccdfac-8caa-4119-9749-149f67612fdd
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'bi vw_gt_keywords'.peak_date
+	toColumn: LocalDateTable_b6fbd67c-471b-4712-a0ba-4cc19579d65b.Date
+
+relationship fbe917cd-5b45-43a3-9e93-cb0491038504
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'bi vw_amz_reviewed_products'.first_review_date
+	toColumn: LocalDateTable_fafd6771-fe89-403f-808f-81e164f76555.Date
+
+relationship 11dc2356-da67-4dc1-8a0d-cc97b398689d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'bi vw_amz_reviewed_products'.last_review_date
+	toColumn: LocalDateTable_88010a59-0226-4378-a6cf-f979f4bb558e.Date
+
+relationship 9c51f1bd-1d86-48c1-a6a9-8dc540488db1
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'bi vw_cross_dataset_monthly'.month_start
+	toColumn: LocalDateTable_b1fa720d-3ff0-4eeb-97dc-8faaf86954c1.Date
+
+relationship AutoDetected_6460d70a-60c1-4c5d-b012-99af7a234794
+	fromColumn: 'bi vw_gt_monthly'.keyword_slug
+	toColumn: 'bi vw_gt_keywords'.keyword_slug
+
+relationship AutoDetected_c26ed9dc-c061-4efb-b1c0-5b699777e1c1
+	fromColumn: 'bi vw_amz_monthly_subcategory'.footwear_subcategory
+	toColumn: 'bi vw_amz_dim_subcategory'.footwear_subcategory
+
+relationship AutoDetected_31a922b8-e2f9-46f1-b179-59c3a7d68f5d
+	fromColumn: 'bi vw_amz_reviewed_products'.footwear_subcategory
+	toColumn: 'bi vw_amz_dim_subcategory'.footwear_subcategory
+
+relationship 710b61ba-1c6b-2a66-1e1e-314d97a043f9
+	fromColumn: 'bi vw_gt_monthly'.date
+	toColumn: 'bi vw_dim_date_gt'.full_date
+
+relationship 204393e3-fc9d-437a-cf87-1a020ddc7960
+	fromColumn: 'bi vw_rr_daily_funnel'.event_date
+	toColumn: 'bi vw_dim_date_rr'.full_date
+
+relationship 3183bb25-c979-12f8-a830-6624a3a21620
+	fromColumn: 'bi vw_rr_daily_category_funnel'.event_date
+	toColumn: 'bi vw_dim_date_rr'.full_date
+
+relationship 9b6deef8-6c3c-0965-9fa1-8857f12dca0c
+	fromColumn: 'bi vw_rr_daily_category_funnel'.categoryid_at_event
+	toColumn: 'bi vw_rr_dim_category'.categoryid
+
+relationship 488e43ae-fc01-d8c8-d7e6-607ec358440c
+	isActive: false
+	fromColumn: 'bi vw_rr_item_funnel'.latest_categoryid
+	toColumn: 'bi vw_rr_dim_category'.categoryid
+
+relationship 4fce7876-7e11-d429-44aa-2e0dac25db6a
+	fromColumn: 'bi vw_amz_monthly_trends'.review_month_start
+	toColumn: 'bi vw_dim_date_amz'.full_date
+
+relationship ffe779f1-8752-69a7-080f-addb25fc81f8
+	fromColumn: 'bi vw_amz_monthly_subcategory'.review_month_start
+	toColumn: 'bi vw_dim_date_amz'.full_date
+

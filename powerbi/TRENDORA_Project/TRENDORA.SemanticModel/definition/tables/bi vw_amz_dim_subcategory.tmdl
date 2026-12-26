@@ -1,0 +1,31 @@
+table 'bi vw_amz_dim_subcategory'
+	lineageTag: 2242391e-36d8-4448-af39-7d30f7e5f98d
+
+	column footwear_subcategory
+		dataType: string
+		lineageTag: 9b272344-c41a-4a6c-b5a3-9a07dba9aed4
+		summarizeBy: none
+		sourceColumn: footwear_subcategory
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_track_field_spike_branch
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 1443b084-1bbd-4c5e-9ad8-36755b57c8db
+		summarizeBy: none
+		sourceColumn: is_track_field_spike_branch
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'bi vw_amz_dim_subcategory' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost", "TRENDORA_DW"),
+				    bi_vw_amz_dim_subcategory = Source{[Schema="bi",Item="vw_amz_dim_subcategory"]}[Data]
+				in
+				    bi_vw_amz_dim_subcategory
+
+	annotation PBI_ResultType = Table
+
