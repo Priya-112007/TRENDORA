@@ -64,7 +64,8 @@ credentials.*
 .coverage
 htmlcov/
 
-# Power BI temporary/auto-recovery files
+# Power BI binary workbooks & temporary/auto-recovery files
+*.pbix
 *.pbix.tmp
 *.bak
 ~$*
@@ -73,6 +74,7 @@ htmlcov/
 .tmp/
 
 # Generated local logs
+logs/
 *.log
 
 # OS & editor files

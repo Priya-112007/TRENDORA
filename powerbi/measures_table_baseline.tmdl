@@ -1,0 +1,26 @@
+/// Baseline read-only export of `_Measures` from TRENDORA live model (localhost:56012)
+/// Source catalog: 3bbb1c5a-92c4-4aac-b680-28d1c178041c | Compatibility level: 1606
+/// Window title at export: TRENDORA_recovery_live_pre_dax
+/// Note: Generated verbatim from live TOM JsonSerializer metadata
+///       (Microsoft.AnalysisServices.Tabular.TmdlSerializer is not bundled in D:\bin).
+/// Contains NO measures (0 measures existed in `_Measures` at export time).
+table _Measures
+	lineageTag: c7565496-e004-44fe-87f2-76d677cb16a2
+
+	column Placeholder
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6232fc58-7243-4a08-8d71-cef05f1363a6
+		summarizeBy: sum
+		isNameInferred
+		isDataTypeInferred
+		sourceColumn: [Placeholder]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = calculated
+		mode: import
+		source = ROW("Placeholder", BLANK())
+
+	annotation PBI_Id = ba2c2ce73991490d9d12007ef29b3a20
